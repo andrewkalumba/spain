@@ -28,21 +28,40 @@ const SpanishFood = () => {
   }, [cart]);
 
   // Add item or increase quantity if already in cart
-  const handleAddToCart = (food: SpanishFoodItem) => {
-    setCart(prevCart => {
-      const existingIndex = prevCart.findIndex(item => item.name === food.name);
-      if (existingIndex !== -1) {
-        // Increase quantity
-        const updated = [...prevCart];
-        updated[existingIndex].quantity += 1;
-        return updated;
-      } else {
-        // Add new item with quantity 1
-        return [...prevCart, { ...food, quantity: 1 }];
-      }
-    });
-  };
+  // const handleAddToCart = (food: SpanishFoodItem) => {
+  //   //console.log("clicked")
+  //   setCart(prevCart => {
+  //     const existingIndex = prevCart.findIndex(item => item.name === food.name);
+  //     if (existingIndex !== -1) {
+  //       // Increase quantity
+  //       const updated = [...prevCart];
+  //       updated[existingIndex].quantity += 1;
+  //       return updated;
+  //     } else {
+  //       // Add new item with quantity 1
+  //       return [...prevCart, { ...food, quantity: 1 }];
+  //     }
+  //   });
+  // };
 
+  const handleAddToCart = (food: SpanishFoodItem) => {
+  console.log("clicked");
+  setCart(prevCart => {
+    const existingIndex = prevCart.findIndex(item => item.name === food.name);
+    if (existingIndex !== -1) {
+      // Increase quantity
+      const updatedCart = [...prevCart];
+      updatedCart[existingIndex] = {
+        ...updatedCart[existingIndex],
+        quantity: updatedCart[existingIndex].quantity + 1,
+      };
+      return updatedCart;
+    } else {
+      // Add new item with quantity 1
+      return [...prevCart, { ...food, quantity: 1 }];
+    }
+  });
+};
   // Increase quantity of item in cart
   const handleIncreaseQuantity = (name: string) => {
     setCart(prevCart => {
