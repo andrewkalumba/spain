@@ -12,7 +12,7 @@ type HotelProp = {
     image: string
 }
 
-const Hotel = ({ video, image }: HotelProp) => {
+const Hotel = () => {
     const [open, setOpen] = useState(false);
     const [index, setIndex] = useState(0);
 
